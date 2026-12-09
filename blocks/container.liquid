@@ -1,0 +1,68 @@
+{% doc %}
+  Wraps composed page content in a semantic HTML element with the page
+  container (max width 1440, centred, page margin per breakpoint). Every
+  template composes its page through a container block: the block owns the
+  outer layout element and renders the composed body via {{ content }}.
+
+  @param {string} [content] - Markup rendered inside the container.
+  @param {string} [tag] - HTML element for the wrapper. Default: 'section'.
+  @param {string} [class] - Extra classes for the wrapper (complete class names only).
+
+  @example
+  Default section wrapper
+  {% block 'container' %}
+    <h1>{{ page.title }}</h1>
+    {{ page.content }}
+  {% endblock %}
+  @example
+  Override the wrapper element
+  {% block 'container', tag: 'div' %}
+    ...
+  {% endblock %}
+{% enddoc %}
+
+{%- liquid
+  assign tag = tag | default: 'section'
+
+  # Map the setting to complete class names so Tailwind can see them
+  case block.settings.alignment
+    when 'center'
+      assign alignment_class = 'text-center'
+    when 'right'
+      assign alignment_class = 'text-right'
+    else
+      assign alignment_class = 'text-left'
+  endcase
+-%}
+
+<{{ tag }} class="page-container {{ alignment_class }} {{ class }}" {{ block.shopify_attributes }}>
+  {{ content }}
+</{{ tag }}>
+
+{% schema %}
+{
+  "name": "t:general.container",
+  "settings": [
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "t:labels.alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "t:options.alignment.left"
+        },
+        {
+          "value": "center",
+          "label": "t:options.alignment.center"
+        },
+        {
+          "value": "right",
+          "label": "t:options.alignment.right"
+        }
+      ],
+      "default": "left"
+    }
+  ]
+}
+{% endschema %}

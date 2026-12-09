@@ -1,0 +1,132 @@
+/*
+ * Shared dialog pattern (brief section 7): cart, filter, notify, mobile menu, size guide.
+ * Markup: <modal-dialog> wraps a native <dialog class="dialog dialog--{variant}">.
+ * Variants: drawer (440px from the right), modal (centred), fullscreen.
+ * drawer and modal become full screen on mobile when they carry dialog--fullscreen-mobile.
+ */
+
+@layer components {
+  .dialog {
+    position: fixed;
+    margin: 0;
+    padding: 0;
+    max-width: none;
+    max-height: none;
+    border: 0;
+    background: var(--color-surface-raised);
+    color: var(--color-text-primary);
+    overflow: auto;
+    overscroll-behavior: contain;
+    opacity: 0;
+    transition:
+      opacity 200ms var(--ease-out),
+      translate 250ms var(--ease-out),
+      overlay 250ms allow-discrete,
+      display 250ms allow-discrete;
+  }
+
+  .dialog[open] {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  @starting-style {
+    .dialog[open] {
+      opacity: 0;
+    }
+  }
+
+  /* Scrim at 40% (surface-inverse) */
+  .dialog::backdrop {
+    background-color: rgb(28 25 23 / 0);
+    transition:
+      background-color 200ms var(--ease-out),
+      overlay 250ms allow-discrete,
+      display 250ms allow-discrete;
+  }
+  .dialog[open]::backdrop {
+    background-color: rgb(28 25 23 / 0.4);
+  }
+  @starting-style {
+    .dialog[open]::backdrop {
+      background-color: rgb(28 25 23 / 0);
+    }
+  }
+
+  /* Drawer: 440px panel from the right */
+  .dialog--drawer {
+    inset: 0 0 0 auto;
+    width: min(440px, 100%);
+    height: 100dvh;
+    translate: 100% 0;
+  }
+  @starting-style {
+    .dialog--drawer[open] {
+      translate: 100% 0;
+    }
+  }
+
+  /* Modal: centred card */
+  .dialog--modal {
+    inset: 0;
+    margin: auto;
+    width: min(480px, calc(100% - 2 * var(--layout-page-margin)));
+    max-height: calc(100dvh - 2 * var(--layout-page-margin));
+    height: fit-content;
+    border-radius: var(--radius-lg);
+    translate: 0 8px;
+  }
+  @starting-style {
+    .dialog--modal[open] {
+      translate: 0 8px;
+    }
+  }
+
+  /* Full screen (mobile menu) */
+  .dialog--fullscreen {
+    inset: 0;
+    width: 100%;
+    height: 100dvh;
+  }
+
+  @media (max-width: 767px) {
+    .dialog--fullscreen-mobile {
+      inset: 0;
+      width: 100%;
+      max-height: none;
+      height: 100dvh;
+      border-radius: 0;
+    }
+  }
+
+  /* Layout inside a dialog: header, scrolling body, optional fixed footer */
+  .dialog__inner {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+  }
+  .dialog--modal .dialog__inner {
+    min-height: 0;
+  }
+  .dialog__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-16);
+    padding: var(--spacing-16) var(--spacing-16) var(--spacing-16) var(--spacing-24);
+    border-block-end: 1px solid var(--color-border-subtle);
+  }
+  .dialog__body {
+    flex: 1;
+    padding: var(--spacing-24);
+  }
+  .dialog__footer {
+    position: sticky;
+    inset-block-end: 0;
+    display: flex;
+    gap: var(--spacing-12);
+    padding: var(--spacing-16) var(--spacing-24);
+    border-block-start: 1px solid var(--color-border-subtle);
+    background: var(--color-surface-raised);
+  }
+}

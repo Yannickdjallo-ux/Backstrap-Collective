@@ -1,0 +1,65 @@
+{% doc %}
+  The shared dialog pattern (brief section 7) for cart, filter, notify,
+  mobile menu and size guide: a native modal <dialog> inside the
+  <modal-dialog> custom element (src/scripts/components/modal-dialog.ts).
+
+  Gives: 40% scrim, focus trap, Esc and scrim click close, focus back to the
+  trigger, body scroll lock, role dialog with aria-modal, an accessible title.
+
+  Open it from any element with `data-dialog-open` and `aria-controls="{id}"`.
+  Any element with `data-dialog-close` inside the body closes it.
+
+  @param {string} id - Unique id, referenced by the trigger's aria-controls.
+  @param {string} title - Accessible title, shown in the dialog header.
+  @param {string} [variant] - 'drawer' (440px from the right, default), 'modal' (centred) or 'fullscreen'.
+  @param {boolean} [fullscreen_mobile] - Make a drawer or modal full screen on mobile.
+  @param {string} [content] - Dialog body markup.
+
+  @example
+  <button type="button" data-dialog-open aria-controls="size-guide" aria-haspopup="dialog">Size guide</button>
+
+  {% block 'dialog', id: 'size-guide', title: 'Size guide', variant: 'drawer', fullscreen_mobile: true %}
+    <p>…</p>
+  {% endblock %}
+{% enddoc %}
+
+{%- liquid
+  # Complete class names per variant so Tailwind can see them
+  case variant
+    when 'modal'
+      assign variant_class = 'dialog--modal'
+    when 'fullscreen'
+      assign variant_class = 'dialog--fullscreen'
+    else
+      assign variant_class = 'dialog--drawer'
+  endcase
+
+  if fullscreen_mobile
+    assign variant_class = variant_class | append: ' dialog--fullscreen-mobile'
+  endif
+-%}
+
+<modal-dialog id="{{ id }}" {{ block.shopify_attributes }}>
+  <dialog class="dialog {{ variant_class }}" aria-labelledby="{{ id }}-title">
+    <div class="dialog__inner">
+      <div class="dialog__header">
+        <h2 class="type-h4" id="{{ id }}-title">{{ title }}</h2>
+        <button class="icon-button" type="button" data-dialog-close>
+          {% render 'icon-close' %}
+          <span class="sr-only">{{ 'accessibility.close' | t }}</span>
+        </button>
+      </div>
+
+      <div class="dialog__body">
+        {{ content }}
+      </div>
+    </div>
+  </dialog>
+</modal-dialog>
+
+{% schema %}
+{
+  "name": "t:general.dialog",
+  "settings": []
+}
+{% endschema %}

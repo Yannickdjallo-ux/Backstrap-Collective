@@ -1,0 +1,67 @@
+{% doc %}
+  Button (Figma `button`). Renders an <a> when `url` is given, else a <button>.
+  56px high; Body/Default Strong label; optional 20px leading icon.
+
+  @param {string} label - Button text.
+  @param {string} [style] - 'primary' (default), 'secondary' or 'inverted'.
+  @param {string} [url] - Renders a link instead of a button.
+  @param {string} [icon] - Icon name without the "icon-" prefix, e.g. 'bell'. Must be listed below.
+  @param {boolean} [disabled] - Disabled state.
+  @param {boolean} [fill_mobile] - Full width on mobile ("Fill" in Figma).
+  @param {string} [attributes] - Extra HTML attributes, e.g. 'data-dialog-open aria-controls="cart"'.
+
+  @example
+  {% render 'button', label: 'Shop glass filters', url: routes.all_products_collection_url %}
+  {% render 'button', label: 'Notify me', style: 'secondary', icon: 'bell' %}
+{% enddoc %}
+
+{%- liquid
+  # Complete class names per style so Tailwind can see them (never build class names from variables)
+  case style
+    when 'secondary'
+      assign style_class = 'button--secondary'
+    when 'inverted'
+      assign style_class = 'button--inverted'
+    else
+      assign style_class = 'button--primary'
+  endcase
+
+  if fill_mobile
+    assign style_class = style_class | append: ' button--fill-mobile'
+  endif
+-%}
+
+{%- capture inner -%}
+  {%- case icon -%}
+    {%- when 'bell' -%}
+      {%- render 'icon-bell' -%}
+    {%- when 'bell-filled' -%}
+      {%- render 'icon-bell-filled' -%}
+    {%- when 'arrow-right' -%}
+      {%- render 'icon-arrow-right' -%}
+    {%- when 'instagram' -%}
+      {%- render 'icon-instagram' -%}
+    {%- when 'check' -%}
+      {%- render 'icon-check' -%}
+    {%- when 'plus' -%}
+      {%- render 'icon-plus' -%}
+  {%- endcase -%}
+  <span>{{ label }}</span>
+{%- endcapture -%}
+
+{%- if url != blank and disabled != true -%}
+  <a class="button {{ style_class }}" href="{{ url }}" {{ attributes }}>
+    {{- inner -}}
+  </a>
+{%- else -%}
+  <button
+    class="button {{ style_class }}"
+    type="button"
+    {% if disabled %}
+      disabled
+    {% endif %}
+    {{ attributes }}
+  >
+    {{- inner -}}
+  </button>
+{%- endif -%}

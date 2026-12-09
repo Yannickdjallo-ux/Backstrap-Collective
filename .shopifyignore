@@ -1,0 +1,16 @@
+# Files and folders that never go to Shopify (push, pull, dev).
+# Only theme folders are uploaded; everything below is source or tooling.
+
+src/
+scripts/
+docs/
+node_modules/
+.github/
+package.json
+package-lock.json
+tsconfig.json
+eslint.config.mjs
+.prettierrc.json
+.prettierignore
+shopify.theme.toml
+*.md

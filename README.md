@@ -1,143 +1,190 @@
-# Wise UI Dashboard — Designer Template
+# Backstrap Collective — Shopify theme
 
-A **Next.js + ShadCN** template that recreates the layout and structure of the Wise dashboard. Use this repo to learn where components live and how to change styling so the UI matches the Wise brand. All core UI is built with [ShadCN](https://ui.shadcn.com/) components and [Tailwind CSS](https://tailwindcss.com/).
+The storefront theme for Backstrap Collective, built on Shopify's
+[Skeleton theme](https://github.com/Shopify/skeleton-theme) with **Tailwind CSS 4** and
+**TypeScript** web components. No framework runs in the browser: Shopify renders Liquid, and
+the theme ships one compiled stylesheet and a few small ES modules.
+
+The build brief (v1.1, kept outside this public repo) is the source of truth for copy, behaviour
+and data. Figma is the source of truth for visuals. The rules that matter day to day are
+summarised in `AGENTS.md`.
 
 ---
 
 ## Getting started
 
-**Install and run the app:**
+You need Node 22 or newer.
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open **http://localhost:3000** (or the port shown in the terminal) in your browser. You’ll see the Wise-style dashboard: sidebar, header, total balance, currency cards, and transactions list.
+`npm run dev` starts three things side by side:
+
+1. Tailwind, watching `src/styles` and all Liquid files, writing `assets/app.css`
+2. esbuild, watching `src/scripts`, writing `assets/*.js`
+3. `shopify theme dev`, which uploads the theme to a temporary development theme on
+   `iqapn1-dd.myshopify.com` and gives you a local preview URL with hot reload
+
+The first time, the Shopify CLI opens a browser window and asks you to log in to the store.
+The store is set in `shopify.theme.toml`.
+
+Before you commit, run:
+
+```bash
+npm run build   # production CSS and JS into assets/
+npm run check   # types, lint and formatting
+```
 
 ---
 
 ## Project structure
 
-Where to look when you want to change layout or styling:
-
 ```
-src/
-├── app/                    # App shell and pages
-│   ├── layout.tsx          # Root layout: sidebar, header, fonts
-│   ├── page.tsx            # Main dashboard content (balance, cards, transactions)
-│   └── globals.css         # Theme variables and base styles ← main place for colours/fonts
+.
+├── assets/          Files Shopify serves: compiled app.css and *.js, fonts
+├── blocks/          Theme blocks: container, header, footer, dialog
+├── config/          Theme settings
+├── layout/          theme.liquid (document shell), password.liquid
+├── locales/         UI text: en.default.json, nl.json
+├── snippets/        Reusable Liquid: button, icon-*, image, meta-tags
+├── templates/       One Liquid file per page type
 │
-├── components/
-│   ├── app-header.tsx      # Top bar: logo, “Earn” button, user menu
-│   ├── app-sidebar.tsx     # Left nav: Home, Cards, Transactions, Payments (expandable), etc.
-│   │
-│   └── ui/                 # ShadCN primitives (buttons, cards, inputs, etc.)
-│       ├── avatar.tsx
-│       ├── badge.tsx
-│       ├── button.tsx
-│       ├── card.tsx
-│       ├── collapsible.tsx
-│       ├── dropdown-menu.tsx
-│       ├── input.tsx
-│       ├── separator.tsx
-│       ├── sheet.tsx
-│       ├── sidebar.tsx     # Sidebar layout + menu components
-│       ├── skeleton.tsx
-│       └── tooltip.tsx
+├── src/             Source code. Never uploaded to Shopify.
+│   ├── styles/
+│   │   ├── app.css          Tailwind entry: imports everything below
+│   │   ├── tokens.css       Design tokens (colours, type, spacing, radius, breakpoints)
+│   │   ├── fonts.css        @font-face rules
+│   │   ├── base.css         Body, focus ring, reduced motion
+│   │   ├── components.css   type-* text styles, button, page-container, links
+│   │   └── dialog.css       Drawer, modal and full-screen dialog styles
+│   └── scripts/
+│       ├── theme.ts         Entry loaded on every page
+│       ├── components/      Custom elements (modal-dialog)
+│       └── lib/             Small helpers (focus trap, scroll lock)
 │
-├── hooks/
-│   └── use-mobile.ts       # Used by sidebar for responsive behaviour
-│
-└── lib/
-    └── utils.ts            # cn() and other helpers
+├── scripts/         Build scripts: build-js.mjs, build-icons.mjs, icons.json
+├── docs/            Font licences
+└── AGENTS.md        Rules for AI agents and humans editing this theme
 ```
 
 ---
 
 ## What lives where
 
-| What you want to change | Where to edit |
-|-------------------------|---------------|
-| **Overall colours, radius, dark mode** | `src/app/globals.css` — `:root` and `.dark` variables |
-| **Dashboard content** (balance, cards, transactions, footer) | `src/app/page.tsx` |
-| **Header** (logo, Earn button, user block) | `src/components/app-header.tsx` |
-| **Sidebar** (nav items, Payments submenu) | `src/components/app-sidebar.tsx` |
-| **One-off component look** (e.g. a single button or card) | Add Tailwind classes in the file that uses it (e.g. `page.tsx`, `app-header.tsx`) |
-| **Global look of a primitive** (all buttons, all cards) | `src/components/ui/button.tsx`, `src/components/ui/card.tsx`, etc. |
+| What you want to change                          | Where to edit                                                      |
+| ------------------------------------------------ | ------------------------------------------------------------------ |
+| **A colour, font size, spacing or radius token** | `src/styles/tokens.css`                                            |
+| **A text style** (Display, H1, Mono/Label, …)    | `src/styles/components.css`, the `type-*` classes                  |
+| **How all buttons look**                         | `src/styles/components.css`, the `.button` classes                 |
+| **Button markup and options**                    | `snippets/button.liquid`                                           |
+| **Drawers and modals**                           | `blocks/dialog.liquid`, `src/styles/dialog.css`, `modal-dialog.ts` |
+| **Header or footer**                             | `blocks/header.liquid`, `blocks/footer.liquid`                     |
+| **The page shell** (head, skip link, main)       | `layout/theme.liquid`                                              |
+| **A page's layout**                              | `templates/<page type>.liquid`                                     |
+| **UI text** (button labels, messages)            | `locales/en.default.json` and `locales/nl.json`                    |
+| **The order cut-off time (16:20)**               | `shipping.cutoff_time` in the locale files, nowhere else           |
+| **An icon**                                      | `scripts/icons.json`, then `npm run icons`                         |
+
+Never edit `assets/app.css` or `assets/*.js` by hand, and not in Shopify's online code editor
+either. They are compiled, and the next build overwrites them.
 
 ---
 
 ## How to update styling
 
-### 1. Theme variables (`src/app/globals.css`)
+### 1. Tokens (`src/styles/tokens.css`)
 
-Use this for **brand-wide colours and spacing**. The app uses CSS variables; Tailwind and ShadCN read them via `@theme` in `globals.css`.
+Tokens follow the Figma variable names, with `/` replaced by `-`. Semantic colours become
+utility classes:
 
-**Important variables:**
+- `bg-surface-sunken`, `bg-surface-inverse`, `bg-action-primary-bg`
+- `text-text-primary`, `text-text-brand`, `text-price-sale`
+- `border-border-subtle`, `border-border-strong`
 
-- **`--primary`** / **`--primary-foreground`** — Primary buttons, links, accents (e.g. “Send”, “Add money”, “Earn €90”). Set these to Wise green for brand alignment.
-- **`--background`** / **`--foreground`** — Page background and main text.
-- **`--card`** / **`--card-foreground`** — Card backgrounds and text (e.g. currency account cards).
-- **`--muted`** / **`--muted-foreground`** — Secondary text and subtle backgrounds.
-- **`--sidebar-*`** — Sidebar background, text, active state, border (e.g. `--sidebar-accent` for the active “Home” item).
-- **`--radius`** — Default border radius (buttons, cards, inputs). Other radii are derived from it (`--radius-sm`, `--radius-lg`, etc.).
+The doubled word (`text-text-…`) is intended; it keeps the Figma names. Spacing utilities are in
+pixels from our own scale: `p-16` is 16px, `gap-24` is 24px. Radius is `rounded-xs` to
+`rounded-xl` plus `rounded-pill`.
 
-All colours use **HEX** (e.g. `#343434`, `#fafafa`) so you can copy values from Figma and paste them into `globals.css`. After changing variables, save and the dev server will hot-reload.
+Type sizes and layout values change per breakpoint through CSS variables, so `type-h1` or
+`px-(--layout-page-margin)` is responsive without extra classes.
 
-### 2. Tailwind classes on components
+### 2. Tailwind classes in Liquid
 
-For **localised styling** (one section or one component), add Tailwind classes in the file that renders it:
+For one-off layout, add utilities in the snippet or template. Use `md:` for tablet (768px and
+up) and `lg:` for desktop (1200px and up); mobile is the base.
 
-- **`page.tsx`** — e.g. `className="text-3xl font-bold"` on the balance, or `className="bg-muted/50"` on a card.
-- **`app-header.tsx`** — e.g. `className="text-xl font-bold text-primary"` on the logo.
-- **`app-sidebar.tsx`** — e.g. padding, spacing, or active state on nav items.
+Two rules keep this working:
 
-Use semantic colours so the theme stays consistent: `bg-primary`, `text-muted-foreground`, `border-border`, etc. They all map to the variables in `globals.css`.
+- **Write complete class names.** Tailwind only finds classes that appear as whole words in
+  the source. `class="button--{{ style }}"` won't work; map the variant with `case` instead,
+  as `snippets/button.liquid` does.
+- **No arbitrary values** like `text-[13px]` or `bg-[#f00]`. If Figma doesn't match a token,
+  flag it.
 
-### 3. ShadCN component variants
+### 3. Component classes
 
-Many ShadCN components support **variants** so you can change style without editing the UI file:
-
-- **Button:** `variant="default" | "outline" | "secondary" | "ghost" | "link"`, `size="default" | "sm" | "lg" | "icon"`.
-- **Badge:** `variant="default" | "secondary" | "destructive" | "outline"`.
-- **Card:** No variants; style via `className` on `Card`, `CardHeader`, `CardContent`, etc.
-
-Example: `<Button variant="outline" size="sm">Request</Button>`. Variant styles are defined in `src/components/ui/button.tsx` (and similar files); you can tweak those classes if you want to change how all “outline” or “secondary” buttons look.
-
-### 4. Changing a ShadCN primitive everywhere
-
-To change how **all** buttons or cards look app-wide, edit the corresponding file in `src/components/ui/`:
-
-- **`button.tsx`** — `buttonVariants` and the default `Button` component.
-- **`card.tsx`** — `Card`, `CardHeader`, `CardContent`, etc. (e.g. border, shadow, padding).
-- **`sidebar.tsx`** — Sidebar width, collapsed state, and menu item styles.
-
-Use the same CSS variables and Tailwind tokens as in `globals.css` so light/dark and theme changes stay consistent.
+A pattern used in three or more places gets a class in `src/styles/components.css` (text
+styles, buttons, the page container). Everything else stays as utilities.
 
 ---
 
-## Dashboard layout (summary)
+## Style guide page
 
-- **Header:** Sidebar toggle, “WISE” wordmark, “Earn €90” button, user avatar + “Carolina Fernandes” with dropdown.
-- **Sidebar:** Home (active), Cards, Transactions, Payments (expandable: Scheduled, Direct Debits, Recurring card payments, Payment requests), Bill splits, Recipients, Insights.
-- **Main:** Total balance + “Send” / “Add money” / “Request”; four currency account cards (EUR, AUD, CAD, GBP); recent transactions list; footer “Provided by Wise Assets Europe.”
+`templates/page.styleguide.liquid` shows every token, text style, button state, icon and
+dialog variant. To see it: in the Shopify admin, create a page, pick the **styleguide**
+template for it, and open it in the theme preview. Leave that page hidden; it only exists for
+review.
 
-Placeholder content (e.g. flag emoji, sample transactions) is in `page.tsx` and can be replaced with real data or assets later.
+---
+
+## Icons
+
+Icons are [Phosphor](https://phosphoricons.com), inlined as SVG snippets
+(`snippets/icon-<name>.liquid`). They inherit the text colour and are hidden from screen
+readers; when an icon carries meaning, put text next to it in a `<span class="sr-only">`.
+
+To add one, add a line to `scripts/icons.json` and run `npm run icons`.
+
+---
+
+## Fonts
+
+Both fonts are self-hosted in `assets/` with `font-display: swap`.
+
+- **IBM Plex Mono** (400, 500) is included. Licence: SIL OFL 1.1, in `docs/licenses/`.
+- **Cabinet Grotesk** (400, 500, 700) still has to be added. Download it from
+  [Fontshare](https://www.fontshare.com/fonts/cabinet-grotesk), check the licence in the
+  download, and put these three files in `assets/`:
+  `CabinetGrotesk-Regular.woff2`, `CabinetGrotesk-Medium.woff2`, `CabinetGrotesk-Bold.woff2`.
+  Then switch on the preload lines in `snippets/font-preloads.liquid`.
+
+---
+
+## Languages
+
+English is the main language (`locales/en.default.json`). `locales/nl.json` has the same keys
+with English text for now, so the Dutch storefront works; replace the values when the Dutch
+translations are ready. Theme editor labels are in `locales/en.default.schema.json`.
 
 ---
 
 ## Tech stack
 
-- **Next.js 16** (App Router)
-- **ShadCN UI** (Radix-based components)
-- **Tailwind CSS 4**
-- **TypeScript**
-
----
+- **Shopify Skeleton** (block-first Liquid, no JSON templates)
+- **Tailwind CSS 4** (CSS-first config, compiled with `@tailwindcss/cli`)
+- **TypeScript**, bundled with **esbuild** into plain ES modules
+- **Theme Check**, **ESLint** and **Prettier** (with the Liquid plugin)
 
 ## Useful links
 
-- [ShadCN UI](https://ui.shadcn.com/) — component docs and theming
-- [Tailwind CSS](https://tailwindcss.com/docs) — utility classes
-- [Next.js App Router](https://nextjs.org/docs/app) — routing and layout
+- [Skeleton theme](https://github.com/Shopify/skeleton-theme) and its guide in `AGENTS.md`
+- [Shopify theme docs](https://shopify.dev/docs/storefronts/themes)
+- [Tailwind CSS](https://tailwindcss.com/docs)
+- [Liquid reference](https://shopify.dev/docs/api/liquid)
+
+## Licence
+
+The Skeleton theme files this theme started from are © Shopify Inc. under the licence in
+`LICENSE.md`.

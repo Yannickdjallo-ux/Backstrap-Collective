@@ -1,0 +1,15 @@
+{% comment %} Milestone 1 placeholder with the final copy. Search field and "Popular right now" (brief section 8.10) come in milestone 7. {% endcomment %}
+{% liquid
+  assign shop_label = '404.back_to_shopping' | t
+  assign home_label = '404.back_to_home' | t
+%}
+
+{% block 'container', alignment: 'center', class: 'py-(--layout-section-spacing)' %}
+  <p class="type-label text-text-brand">{{ '404.eyebrow' | t }}</p>
+  <h1 class="type-display mt-16">{{ '404.title' | t }}</h1>
+  <p class="type-body-lg mt-24 text-text-secondary">{{ '404.not_found' | t }}</p>
+  <div class="mt-32 flex flex-col justify-center gap-12 md:flex-row">
+    {% render 'button', label: shop_label, url: routes.all_products_collection_url, fill_mobile: true %}
+    {% render 'button', label: home_label, style: 'secondary', url: routes.root_url, fill_mobile: true %}
+  </div>
+{% endblock %}

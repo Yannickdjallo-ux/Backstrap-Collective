@@ -1,0 +1,49 @@
+{% doc %}
+  Storefront footer. Milestone 1 placeholder: copyright line, footer menu and
+  payment icons from the shop's enabled payment types. The designed footer
+  (Figma `footer`, brief section 8.1) is built in milestone 2.
+{% enddoc %}
+
+<footer
+  class="mt-(--layout-section-spacing) flex flex-wrap items-center justify-between gap-16 border-t border-border-subtle py-24"
+  {{ block.shopify_attributes }}
+>
+  <p class="type-spec text-text-tertiary">
+    &copy; {{ 'now' | date: '%Y' }}
+    {{ shop.name }}
+  </p>
+
+  <nav class="flex flex-wrap gap-16" aria-label="{{ 'footer.menu' | t }}">
+    {% for link in block.settings.menu.links %}
+      <a class="type-body-sm no-underline hover:underline" href="{{ link.url }}">{{ link.title }}</a>
+    {% endfor %}
+  </nav>
+
+  {% if block.settings.show_payment_icons %}
+    <ul class="flex flex-wrap gap-8" aria-label="{{ 'footer.payment_methods' | t }}">
+      {% for type in shop.enabled_payment_types %}
+        <li>{{ type | payment_type_svg_tag }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+</footer>
+
+{% schema %}
+{
+  "name": "t:general.footer",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "t:labels.menu",
+      "default": "footer"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_payment_icons",
+      "label": "t:labels.show_payment_icons",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

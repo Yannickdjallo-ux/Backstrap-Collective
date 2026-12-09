@@ -1,0 +1,194 @@
+/*
+ * Component classes for patterns used in 3+ places (brief section 5.6).
+ * Everything else stays as utilities in the snippet that uses it.
+ */
+
+@layer components {
+  /* Page container: max 1440 wide, centred, page margin per breakpoint */
+  .page-container {
+    width: 100%;
+    max-width: var(--layout-content-max-width);
+    margin-inline: auto;
+    padding-inline: var(--layout-page-margin);
+  }
+
+  /* Skip link: hidden until focused */
+  .skip-link {
+    position: absolute;
+    inset-block-start: var(--spacing-8);
+    inset-inline-start: var(--spacing-8);
+    z-index: 100;
+    padding: var(--spacing-12) var(--spacing-16);
+    border-radius: var(--radius-md);
+    background: var(--color-action-primary-bg);
+    color: var(--color-action-primary-text);
+    font: 700 var(--size-body) / 1.5 var(--font-sans);
+    transform: translateY(-200%);
+  }
+  .skip-link:focus-visible {
+    transform: none;
+  }
+
+  /* ---------- 5.4 Text styles ---------- */
+  .type-display {
+    font: 500 var(--size-display) / 0.95 var(--font-sans);
+    letter-spacing: -0.03em;
+  }
+  .type-h1 {
+    font: 500 var(--size-h1) / 1 var(--font-sans);
+    letter-spacing: -0.015em;
+  }
+  .type-h2 {
+    font: 500 var(--size-h2) / 1.05 var(--font-sans);
+    letter-spacing: -0.01em;
+  }
+  .type-h3 {
+    font: 700 var(--size-h3) / 1.15 var(--font-sans);
+    letter-spacing: -0.02em;
+  }
+  .type-h4 {
+    font: 500 var(--size-h4) / 1.25 var(--font-sans);
+    letter-spacing: 0;
+  }
+  .type-body-lg {
+    font: 400 var(--size-body-lg) / 1.5 var(--font-sans);
+  }
+  .type-body {
+    font: 400 var(--size-body) / 1.5 var(--font-sans);
+  }
+  .type-body-strong {
+    font: 700 var(--size-body) / 1.5 var(--font-sans);
+  }
+  .type-body-sm {
+    font: 400 var(--size-body-sm) / 1.45 var(--font-sans);
+  }
+  .type-price {
+    font: 400 var(--size-mono-md) / 1.3 var(--font-mono);
+  }
+  .type-edition {
+    font: 400 var(--size-mono-sm) / 1.3 var(--font-mono);
+    letter-spacing: 0.04em;
+  }
+  .type-spec {
+    font: 400 var(--size-mono-xs) / 1.4 var(--font-mono);
+  }
+  /* Type the source text in normal case; the uppercase is visual only */
+  .type-label {
+    font: 500 var(--size-mono-xs) / 1.3 var(--font-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* ---------- button (Figma 225:15) ----------
+   * 56px high, 24px side padding, 8px gap, radius md, Body/Default Strong label, 20px icon.
+   * Styles: Primary / Secondary / Inverted. States: hover, active (pressed), focus-visible, disabled.
+   */
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-8);
+    min-height: 56px;
+    padding-inline: var(--spacing-24);
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+    font: 700 var(--size-body) / 1.5 var(--font-sans);
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    transition-property: background-color, border-color, color;
+    transition-duration: 150ms;
+    transition-timing-function: var(--ease-out);
+  }
+  .button svg {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+  }
+
+  .button--primary {
+    background-color: var(--color-action-primary-bg);
+    color: var(--color-action-primary-text);
+  }
+  .button--primary:hover {
+    background-color: var(--color-action-primary-bg-hover);
+  }
+  .button--primary:active {
+    background-color: var(--color-action-primary-bg-pressed);
+  }
+
+  .button--secondary {
+    border-color: var(--color-action-secondary-border);
+    background-color: transparent;
+    color: var(--color-action-secondary-text);
+  }
+  .button--secondary:hover {
+    background-color: var(--color-action-secondary-bg-hover);
+  }
+  .button--secondary:active {
+    background-color: var(--color-action-secondary-bg-pressed);
+  }
+
+  .button--inverted {
+    border-color: var(--color-border-subtle);
+    background-color: var(--color-surface-raised);
+    color: var(--color-text-primary);
+  }
+  .button--inverted:hover {
+    background-color: var(--color-action-inverted-bg-hover);
+  }
+  .button--inverted:active {
+    background-color: var(--color-action-inverted-bg-pressed);
+  }
+
+  .button:disabled,
+  .button[aria-disabled="true"] {
+    border-color: transparent;
+    background-color: var(--color-action-disabled-bg);
+    color: var(--color-action-disabled-text);
+    cursor: not-allowed;
+  }
+
+  /* "Fill on mobile" in Figma */
+  @media (max-width: 767px) {
+    .button--fill-mobile {
+      width: 100%;
+    }
+  }
+
+  /* ---------- Icon button (header Menu / Close, dialog close) ---------- */
+  .icon-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--touch-target);
+    height: var(--touch-target);
+    border-radius: var(--radius-md);
+    color: var(--color-text-primary);
+    cursor: pointer;
+    transition: background-color 150ms var(--ease-out);
+  }
+  .icon-button:hover {
+    background-color: var(--color-action-secondary-bg-hover);
+  }
+  .icon-button:active {
+    background-color: var(--color-action-secondary-bg-pressed);
+  }
+  .icon-button svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  /* ---------- Text link ---------- */
+  .link {
+    color: var(--color-action-link);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .link:hover {
+    color: var(--color-action-link-hover);
+    text-decoration-thickness: 2px;
+  }
+}

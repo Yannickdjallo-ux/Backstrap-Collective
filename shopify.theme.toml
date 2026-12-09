@@ -1,0 +1,5 @@
+# Shopify CLI environments. `shopify theme dev` uses [environments.default].
+# Docs: https://shopify.dev/docs/storefronts/themes/tools/cli/environments
+
+[environments.default]
+store = "iqapn1-dd.myshopify.com"
