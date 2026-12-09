@@ -1,0 +1,10 @@
+{% comment %} Milestone 1 placeholder. The designed home page (brief section 8.2) is built in milestone 6. {% endcomment %}
+{% assign shop_cta = 'general.shop_cta' | t %}
+
+{% block 'container', class: 'py-(--layout-section-spacing)' %}
+  <h1 class="type-display">{{ shop.name }}</h1>
+  <p class="type-body-lg mt-16 text-text-secondary">{{ 'general.tagline' | t }}</p>
+  <div class="mt-32">
+    {% render 'button', label: shop_cta, url: routes.all_products_collection_url, fill_mobile: true %}
+  </div>
+{% endblock %}

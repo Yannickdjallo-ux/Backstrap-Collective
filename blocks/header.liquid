@@ -1,0 +1,61 @@
+{% doc %}
+  Storefront header. Milestone 1 placeholder: shop name, main menu, account
+  and cart, styled with tokens only. The designed navigation (Figma
+  `navigation`, all breakpoints and the mobile menu) is built in milestone 2.
+{% enddoc %}
+
+<header class="flex min-h-64 items-center justify-between gap-24 py-12" {{ block.shopify_attributes }}>
+  <a class="type-h4 no-underline" href="{{ routes.root_url }}">{{ shop.name }}</a>
+
+  <nav class="flex flex-wrap gap-24" aria-label="{{ 'header.main_menu' | t }}">
+    {% for link in block.settings.menu.links %}
+      <a
+        class="type-body no-underline hover:underline"
+        href="{{ link.url }}"
+        {% if link.current %}
+          aria-current="page"
+        {% endif %}
+      >
+        {{- link.title -}}
+      </a>
+    {% endfor %}
+  </nav>
+
+  <div class="flex items-center gap-8">
+    {% if shop.customer_accounts_enabled %}
+      <shopify-account class="icon-button" menu="{{ block.settings.customer_account_menu }}">
+        {% render 'icon-account' %}
+        <span class="sr-only">{{ 'header.account' | t }}</span>
+      </shopify-account>
+    {% endif %}
+
+    <a class="icon-button relative" href="{{ routes.cart_url }}">
+      {% render 'icon-cart' %}
+      <span class="sr-only">{{ 'header.cart' | t }}</span>
+      {% if cart.item_count > 0 %}
+        <span class="type-spec absolute end-0 top-0" aria-hidden="true">{{ cart.item_count }}</span>
+        <span class="sr-only">{{ 'header.cart_count' | t: count: cart.item_count }}</span>
+      {% endif %}
+    </a>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "t:general.header",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "t:labels.menu",
+      "default": "main-menu"
+    },
+    {
+      "type": "link_list",
+      "id": "customer_account_menu",
+      "label": "t:labels.customer_account_menu",
+      "default": "customer-account-main-menu"
+    }
+  ]
+}
+{% endschema %}

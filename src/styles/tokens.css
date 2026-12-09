@@ -1,0 +1,201 @@
+/*
+ * Design tokens from the build brief, section 5 (Figma variables).
+ * Names follow Figma with "/" replaced by "-". Don't rename them.
+ * Semantic tokens become Tailwind utilities (bg-surface-sunken, text-text-primary, …).
+ * Primitives stay plain custom properties: use semantic tokens in components.
+ */
+
+@theme {
+  /* 5.1 Breakpoints: mobile is the base, md = tablet, lg = desktop */
+  --breakpoint-*: initial;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1200px;
+
+  /* 5.3 Semantic colours (resolved hex, primitive in the comment) */
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --color-surface-page: #ffffff; /* grey-0 */
+  --color-surface-raised: #ffffff; /* base-white */
+  --color-surface-sunken: #f5f5f4; /* grey-100 */
+  --color-surface-inverse: #1c1917; /* grey-900 */
+  --color-surface-brand: #f91f06; /* red-300 */
+
+  --color-text-primary: #1c1917; /* grey-900 */
+  --color-text-secondary: #292624; /* grey-800 */
+  --color-text-tertiary: #57514d; /* grey-600 */
+  --color-text-disabled: #a6a09b; /* grey-400 */
+  --color-text-inverse: #ffffff; /* grey-0 */
+  --color-text-brand: #d21804; /* red-400 */
+  --color-text-brand-display: #f91f06; /* red-300, large display text only */
+  --color-text-brand-on-inverse: #f91f06; /* red-300 */
+  --color-text-on-brand: #ffffff; /* base-white */
+
+  --color-border-subtle: #e7e5e4; /* grey-200 */
+  --color-border-default: #d6d3d1; /* grey-300 */
+  --color-border-strong: #1c1917; /* grey-900 */
+  --color-border-brand: #f91f06; /* red-300 */
+
+  --color-action-primary-bg: #1c1917; /* grey-900 */
+  --color-action-primary-bg-hover: #292624; /* grey-800 */
+  --color-action-primary-bg-pressed: #0c0a09; /* grey-950 */
+  --color-action-primary-text: #ffffff; /* base-white */
+  --color-action-secondary-border: #1c1917; /* grey-900 */
+  --color-action-secondary-text: #1c1917; /* grey-900 */
+  --color-action-secondary-bg-hover: #f5f5f4; /* grey-100 */
+  --color-action-secondary-bg-pressed: #e7e5e4; /* grey-200 */
+  --color-action-inverted-bg-hover: #f5f5f4; /* grey-100 */
+  --color-action-inverted-bg-pressed: #e7e5e4; /* grey-200 */
+  --color-action-disabled-bg: #e7e5e4; /* grey-200 */
+  --color-action-disabled-text: #a6a09b; /* grey-400 */
+  --color-action-link: #d21804; /* red-400 */
+  --color-action-link-hover: #d21804; /* red-400 */
+
+  --color-price-default: #1c1917; /* grey-900 */
+  --color-price-sale: #d21804; /* red-400 */
+  --color-price-compare-at: #79706b; /* grey-500 */
+
+  --color-feedback-error: #d21804; /* red-400 */
+  --color-feedback-error-surface: #ffe3e0; /* red-100 */
+  --color-feedback-success: #1c1917; /* grey-900 */
+
+  --color-focus-ring: #1c1917; /* grey-900 */
+
+  /* 5.4 Fonts */
+  --font-*: initial;
+  --font-sans: "Cabinet Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  /* 5.5 Spacing scale in px: p-8 is 8px, gap-24 is 24px */
+  --spacing-*: initial;
+  --spacing-0: 0px;
+  --spacing-2: 2px;
+  --spacing-4: 4px;
+  --spacing-8: 8px;
+  --spacing-12: 12px;
+  --spacing-16: 16px;
+  --spacing-24: 24px;
+  --spacing-32: 32px;
+  --spacing-48: 48px;
+  --spacing-64: 64px;
+  --spacing-80: 80px;
+  --spacing-96: 96px;
+  --spacing-128: 128px;
+
+  /* 5.5 Radius */
+  --radius-*: initial;
+  --radius-none: 0px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-pill: 999px;
+
+  /* Motion (brief section 7): subtle and quick */
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --default-transition-duration: 200ms;
+  --default-transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* 5.2 Colour primitives: reference only, not utilities */
+:root {
+  --grey-0: #ffffff;
+  --grey-50: #fafaf9;
+  --grey-100: #f5f5f4;
+  --grey-200: #e7e5e4;
+  --grey-300: #d6d3d1;
+  --grey-400: #a6a09b;
+  --grey-500: #79706b;
+  --grey-600: #57514d;
+  --grey-700: #443f3b;
+  --grey-800: #292624;
+  --grey-900: #1c1917;
+  --grey-950: #0c0a09;
+  --red-100: #ffe3e0;
+  --red-200: #ff9f94;
+  --red-300: #f91f06;
+  --red-400: #d21804;
+  --red-500: #420801;
+  --base-white: #ffffff;
+
+  /* Not a Figma token: brief section 7 sets a 44px minimum touch target on mobile */
+  --touch-target: 44px;
+
+  /* 5.4 Type sizes, mobile */
+  --size-display: 48px;
+  --size-h1: 40px;
+  --size-h2: 32px;
+  --size-h3: 24px;
+  --size-h4: 20px;
+  --size-body-lg: 18px;
+  --size-body: 16px;
+  --size-body-sm: 14px;
+  --size-mono-md: 16px;
+  --size-mono-sm: 13px;
+  --size-mono-xs: 11px;
+
+  /* 5.5 Layout, mobile */
+  --layout-grid-columns: 4;
+  --layout-page-margin: 16px;
+  --layout-grid-gutter: 16px;
+  --layout-section-spacing: 64px;
+  --layout-section-spacing-tight: 32px;
+  --layout-stack-gap: 16px;
+  --layout-content-max-width: 1440px;
+}
+
+/* Tablet */
+@media (min-width: 768px) {
+  :root {
+    --size-display: 64px;
+    --size-h1: 48px;
+    --size-h2: 36px;
+    --size-h3: 28px;
+    --size-h4: 22px;
+
+    --layout-grid-columns: 8;
+    --layout-page-margin: 32px;
+    --layout-section-spacing: 96px;
+    --layout-section-spacing-tight: 56px;
+    --layout-stack-gap: 20px;
+  }
+}
+
+/* Desktop */
+@media (min-width: 1200px) {
+  :root {
+    --size-display: 80px;
+    --size-h1: 64px;
+    --size-h2: 44px;
+    --size-h3: 32px;
+    --size-h4: 24px;
+    --size-body-lg: 20px;
+    --size-mono-sm: 14px;
+    --size-mono-xs: 12px;
+
+    --layout-grid-columns: 12;
+    --layout-page-margin: 64px;
+    --layout-grid-gutter: 24px;
+    --layout-section-spacing: 128px;
+    --layout-section-spacing-tight: 64px;
+    --layout-stack-gap: 24px;
+  }
+}
+
+/* Font sizes as utilities (text-h1, text-mono-xs, …), following the responsive values above */
+@theme inline {
+  --text-*: initial;
+  --text-display: var(--size-display);
+  --text-h1: var(--size-h1);
+  --text-h2: var(--size-h2);
+  --text-h3: var(--size-h3);
+  --text-h4: var(--size-h4);
+  --text-body-lg: var(--size-body-lg);
+  --text-body: var(--size-body);
+  --text-body-sm: var(--size-body-sm);
+  --text-mono-md: var(--size-mono-md);
+  --text-mono-sm: var(--size-mono-sm);
+  --text-mono-xs: var(--size-mono-xs);
+}

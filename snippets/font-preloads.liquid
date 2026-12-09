@@ -1,0 +1,15 @@
+{% doc %}
+  Preloads the two most used font files (Cabinet Grotesk Regular and Medium).
+  All fonts are self-hosted in assets/ and declared in src/styles/fonts.css.
+
+  @example
+  {% render 'font-preloads' %}
+{% enddoc %}
+
+{% comment %}
+  TODO: switch these on once CabinetGrotesk-Regular.woff2, -Medium.woff2 and -Bold.woff2
+  are in assets/ (see README, "Fonts"). Until then text falls back to the system sans.
+
+  {{ 'CabinetGrotesk-Regular.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+  {{ 'CabinetGrotesk-Medium.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+{% endcomment %}

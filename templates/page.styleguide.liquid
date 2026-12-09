@@ -1,0 +1,336 @@
+{% comment %}
+  Style guide: a review page for the foundation (tokens, type, buttons, icons, dialogs).
+  It only renders on a page that has the "styleguide" template assigned in the admin,
+  so it never shows on the live shop by accident. Text here is developer-facing and
+  English only on purpose; storefront copy always goes through locales/.
+{% endcomment %}
+
+{% block 'container', class: 'py-(--layout-section-spacing-tight)' %}
+  <p class="type-label text-text-brand">Foundation</p>
+  <h1 class="type-h1 mt-8">Style guide</h1>
+  <p class="type-body-lg mt-16 text-text-secondary">
+    Tokens, text styles, buttons, icons and the dialog pattern. Resize the window to check 375, 768, 1200, 1440 and
+    1920.
+  </p>
+{% endblock %}
+
+{% block 'container', class: 'py-(--layout-section-spacing-tight)' %}
+  <h2 class="type-h3">Text styles</h2>
+  <dl class="mt-24 grid gap-24 border-t border-border-subtle pt-24">
+    <div>
+      <dt class="type-spec text-text-tertiary">Display · type-display</dt>
+      <dd class="type-display">There's an art to the way you roll.</dd>
+    </div>
+    <div>
+      <dt class="type-spec text-text-tertiary">Heading/H1 · type-h1</dt>
+      <dd class="type-h1">The people behind the glass</dd>
+    </div>
+    <div>
+      <dt class="type-spec text-text-tertiary">Heading/H2 · type-h2</dt>
+      <dd class="type-h2">Glass filters</dd>
+    </div>
+    <div>
+      <dt class="type-spec text-text-tertiary">Heading/H3 · type-h3</dt>
+      <dd class="type-h3">Complete the ritual</dd>
+    </div>
+    <div>
+      <dt class="type-spec text-text-tertiary">Heading/H4 · type-h4</dt>
+      <dd class="type-h4">Packed to protect the glass</dd>
+    </div>
+    <div>
+      <dt class="type-spec text-text-tertiary">Body/Large · type-body-lg</dt>
+      <dd class="type-body-lg">Glass filters from artists who care about the details. Curated in Amsterdam.</dd>
+    </div>
+    <div>
+      <dt class="type-spec text-text-tertiary">Body/Default · type-body</dt>
+      <dd class="type-body">Glass filters from artists who care about the details. Curated in Amsterdam.</dd>
+    </div>
+    <div>
+      <dt class="type-spec text-text-tertiary">Body/Default Strong · type-body-strong</dt>
+      <dd class="type-body-strong">Glass filters from artists who care about the details.</dd>
+    </div>
+    <div>
+      <dt class="type-spec text-text-tertiary">Body/Small · type-body-sm</dt>
+      <dd class="type-body-sm">Incl. VAT. Shipping calculated at checkout.</dd>
+    </div>
+    <div>
+      <dt class="type-spec text-text-tertiary">Mono/Price · type-price</dt>
+      <dd class="type-price text-price-default">€ 42,00</dd>
+    </div>
+    <div>
+      <dt class="type-spec text-text-tertiary">Mono/Edition · type-edition</dt>
+      <dd class="type-edition">Edition of 50</dd>
+    </div>
+    <div>
+      <dt class="type-spec text-text-tertiary">Mono/Spec · type-spec</dt>
+      <dd class="type-spec">Ø 7 mm · 30 mm long</dd>
+    </div>
+    <div>
+      <dt class="type-spec text-text-tertiary">Mono/Label · type-label</dt>
+      <dd class="type-label">Madtips</dd>
+    </div>
+  </dl>
+{% endblock %}
+
+{% block 'container', class: 'py-(--layout-section-spacing-tight)' %}
+  <h2 class="type-h3">Colours</h2>
+
+  <h3 class="type-label mt-24 text-text-tertiary">Surface</h3>
+  <ul class="mt-12 grid grid-cols-2 gap-16 md:grid-cols-4 lg:grid-cols-6">
+    <li>
+      <div class="h-64 rounded-md border border-border-subtle bg-surface-page"></div>
+      <p class="type-spec mt-8">surface-page</p>
+    </li>
+    <li>
+      <div class="h-64 rounded-md border border-border-subtle bg-surface-raised"></div>
+      <p class="type-spec mt-8">surface-raised</p>
+    </li>
+    <li>
+      <div class="h-64 rounded-md border border-border-subtle bg-surface-sunken"></div>
+      <p class="type-spec mt-8">surface-sunken</p>
+    </li>
+    <li>
+      <div class="h-64 rounded-md border border-border-subtle bg-surface-inverse"></div>
+      <p class="type-spec mt-8">surface-inverse</p>
+    </li>
+    <li>
+      <div class="h-64 rounded-md border border-border-subtle bg-surface-brand"></div>
+      <p class="type-spec mt-8">surface-brand</p>
+    </li>
+  </ul>
+
+  <h3 class="type-label mt-32 text-text-tertiary">Text</h3>
+  <ul class="type-body-strong mt-12 grid grid-cols-2 gap-16 md:grid-cols-4 lg:grid-cols-6">
+    <li class="text-text-primary">text-primary</li>
+    <li class="text-text-secondary">text-secondary</li>
+    <li class="text-text-tertiary">text-tertiary</li>
+    <li class="text-text-disabled">text-disabled</li>
+    <li class="text-text-brand">text-brand</li>
+    <li class="text-text-brand-display">text-brand-display</li>
+    <li class="rounded-sm bg-surface-inverse p-8 text-text-inverse">text-inverse</li>
+    <li class="rounded-sm bg-surface-inverse p-8 text-text-brand-on-inverse">text-brand-on-inverse</li>
+    <li class="rounded-sm bg-surface-brand p-8 text-text-on-brand">text-on-brand</li>
+    <li class="text-price-sale">price-sale</li>
+    <li class="text-price-compare-at line-through">price-compare-at</li>
+    <li class="rounded-sm bg-feedback-error-surface p-8 text-feedback-error">feedback-error</li>
+  </ul>
+
+  <h3 class="type-label mt-32 text-text-tertiary">Border</h3>
+  <ul class="type-spec mt-12 grid grid-cols-2 gap-16 md:grid-cols-4">
+    <li class="rounded-md border border-border-subtle p-16">border-subtle</li>
+    <li class="rounded-md border border-border-default p-16">border-default</li>
+    <li class="rounded-md border border-border-strong p-16">border-strong</li>
+    <li class="rounded-md border border-border-brand p-16">border-brand</li>
+  </ul>
+{% endblock %}
+
+{% block 'container', class: 'py-(--layout-section-spacing-tight)' %}
+  <h2 class="type-h3">Spacing and radius</h2>
+
+  <ul class="type-spec mt-24 flex flex-wrap items-end gap-16">
+    <li>
+      <div class="size-2 bg-surface-inverse"></div>
+      2
+    </li>
+    <li>
+      <div class="size-4 bg-surface-inverse"></div>
+      4
+    </li>
+    <li>
+      <div class="size-8 bg-surface-inverse"></div>
+      8
+    </li>
+    <li>
+      <div class="size-12 bg-surface-inverse"></div>
+      12
+    </li>
+    <li>
+      <div class="size-16 bg-surface-inverse"></div>
+      16
+    </li>
+    <li>
+      <div class="size-24 bg-surface-inverse"></div>
+      24
+    </li>
+    <li>
+      <div class="size-32 bg-surface-inverse"></div>
+      32
+    </li>
+    <li>
+      <div class="size-48 bg-surface-inverse"></div>
+      48
+    </li>
+    <li>
+      <div class="size-64 bg-surface-inverse"></div>
+      64
+    </li>
+    <li>
+      <div class="size-80 bg-surface-inverse"></div>
+      80
+    </li>
+    <li>
+      <div class="size-96 bg-surface-inverse"></div>
+      96
+    </li>
+    <li>
+      <div class="size-128 bg-surface-inverse"></div>
+      128
+    </li>
+  </ul>
+
+  <ul class="type-spec mt-32 flex flex-wrap gap-16">
+    <li>
+      <div class="size-64 rounded-none bg-surface-sunken"></div>
+      none
+    </li>
+    <li>
+      <div class="size-64 rounded-xs bg-surface-sunken"></div>
+      xs 2
+    </li>
+    <li>
+      <div class="size-64 rounded-sm bg-surface-sunken"></div>
+      sm 4
+    </li>
+    <li>
+      <div class="size-64 rounded-md bg-surface-sunken"></div>
+      md 8
+    </li>
+    <li>
+      <div class="size-64 rounded-lg bg-surface-sunken"></div>
+      lg 12
+    </li>
+    <li>
+      <div class="size-64 rounded-xl bg-surface-sunken"></div>
+      xl 16
+    </li>
+    <li>
+      <div class="size-64 rounded-pill bg-surface-sunken"></div>
+      pill
+    </li>
+  </ul>
+
+  <h3 class="type-label mt-32 text-text-tertiary">Grid: 4 / 8 / 12 columns with the gutter token</h3>
+  <div class="mt-12 grid grid-cols-4 gap-(--layout-grid-gutter) md:grid-cols-8 lg:grid-cols-12">
+    {% for i in (1..12) %}
+      <div
+        class="h-48 bg-feedback-error-surface {% if i > 8 %}hidden lg:block{% elsif i > 4 %}hidden md:block{% endif %}"
+      ></div>
+    {% endfor %}
+  </div>
+{% endblock %}
+
+{% block 'container', class: 'py-(--layout-section-spacing-tight)' %}
+  <h2 class="type-h3">Buttons</h2>
+  <p class="type-body-sm mt-8 text-text-tertiary">Hover, press and Tab through them to check every state.</p>
+
+  <div class="mt-24 flex flex-wrap gap-16">
+    {% render 'button', label: 'Shop glass filters', fill_mobile: true %}
+    {% render 'button', label: 'Notify me', style: 'secondary', icon: 'bell', fill_mobile: true %}
+    {% render 'button', label: 'Sold out', disabled: true, fill_mobile: true %}
+    {% render 'button', label: 'Link button', style: 'secondary', url: routes.root_url, fill_mobile: true %}
+  </div>
+
+  <div class="mt-24 flex flex-wrap gap-16 rounded-lg bg-surface-inverse p-24">
+    {% render 'button', label: 'Follow us on Instagram', style: 'inverted', icon: 'instagram', fill_mobile: true %}
+  </div>
+
+  <div class="mt-24 flex flex-wrap items-center gap-16">
+    <button class="icon-button" type="button">
+      {% render 'icon-menu' %}
+      <span class="sr-only">Menu</span>
+    </button>
+    <button class="icon-button" type="button">
+      {% render 'icon-close' %}
+      <span class="sr-only">Close</span>
+    </button>
+    <a class="link" href="{{ routes.root_url }}">Text link</a>
+  </div>
+{% endblock %}
+
+{% block 'container', class: 'py-(--layout-section-spacing-tight)' %}
+  <h2 class="type-h3">Icons</h2>
+  <p class="type-body-sm mt-8 text-text-tertiary">Phosphor, inlined as snippets. Add names to scripts/icons.json.</p>
+
+  <ul class="type-spec mt-24 grid grid-cols-3 gap-16 md:grid-cols-6 lg:grid-cols-9">
+    <li class="grid justify-items-center gap-8">{% render 'icon-account' %}account</li>
+    <li class="grid justify-items-center gap-8">{% render 'icon-cart' %}cart</li>
+    <li class="grid justify-items-center gap-8">{% render 'icon-menu' %}menu</li>
+    <li class="grid justify-items-center gap-8">{% render 'icon-close' %}close</li>
+    <li class="grid justify-items-center gap-8">{% render 'icon-search' %}search</li>
+    <li class="grid justify-items-center gap-8">{% render 'icon-filter' %}filter</li>
+    <li class="grid justify-items-center gap-8">{% render 'icon-bell' %}bell</li>
+    <li class="grid justify-items-center gap-8">{% render 'icon-bell-filled' %}bell-filled</li>
+    <li class="grid justify-items-center gap-8">{% render 'icon-check' %}check</li>
+    <li class="grid justify-items-center gap-8">{% render 'icon-truck' %}truck</li>
+    <li class="grid justify-items-center gap-8">{% render 'icon-package' %}package</li>
+    <li class="grid justify-items-center gap-8">{% render 'icon-return' %}return</li>
+    <li class="grid justify-items-center gap-8">{% render 'icon-ruler' %}ruler</li>
+    <li class="grid justify-items-center gap-8">{% render 'icon-lab' %}lab</li>
+    <li class="grid justify-items-center gap-8">{% render 'icon-flame' %}flame</li>
+    <li class="grid justify-items-center gap-8">{% render 'icon-recycle' %}recycle</li>
+    <li class="grid justify-items-center gap-8">{% render 'icon-plus' %}plus</li>
+    <li class="grid justify-items-center gap-8">{% render 'icon-minus' %}minus</li>
+    <li class="grid justify-items-center gap-8">{% render 'icon-caret-left' %}caret-left</li>
+    <li class="grid justify-items-center gap-8">{% render 'icon-caret-right' %}caret-right</li>
+    <li class="grid justify-items-center gap-8">{% render 'icon-caret-down' %}caret-down</li>
+    <li class="grid justify-items-center gap-8">{% render 'icon-arrow-left' %}arrow-left</li>
+    <li class="grid justify-items-center gap-8">{% render 'icon-arrow-right' %}arrow-right</li>
+    <li class="grid justify-items-center gap-8">{% render 'icon-instagram' %}instagram</li>
+    <li class="grid justify-items-center gap-8">{% render 'icon-youtube' %}youtube</li>
+    <li class="grid justify-items-center gap-8">{% render 'icon-star' %}star</li>
+    <li class="grid justify-items-center gap-8">{% render 'icon-verified' %}verified</li>
+  </ul>
+{% endblock %}
+
+{% block 'container', class: 'py-(--layout-section-spacing-tight)' %}
+  <h2 class="type-h3">Dialogs</h2>
+  <p class="type-body-sm mt-8 text-text-tertiary">
+    Check: scrim at 40%, Esc and scrim click close, Tab stays inside, focus returns to the button, the page behind
+    doesn't scroll.
+  </p>
+
+  <div class="mt-24 flex flex-wrap gap-16">
+    {% render 'button',
+      label: 'Open drawer',
+      style: 'secondary',
+      fill_mobile: true,
+      attributes: 'data-dialog-open aria-controls="demo-drawer" aria-haspopup="dialog"'
+    %}
+    {% render 'button',
+      label: 'Open modal',
+      style: 'secondary',
+      fill_mobile: true,
+      attributes: 'data-dialog-open aria-controls="demo-modal" aria-haspopup="dialog"'
+    %}
+    {% render 'button',
+      label: 'Open full screen',
+      style: 'secondary',
+      fill_mobile: true,
+      attributes: 'data-dialog-open aria-controls="demo-fullscreen" aria-haspopup="dialog"'
+    %}
+  </div>
+
+  {% block 'dialog', id: 'demo-drawer', title: 'Drawer', variant: 'drawer', fullscreen_mobile: true %}
+    <p class="type-body">
+      440px from the right on tablet and desktop, full screen on mobile. Used by cart and filters.
+    </p>
+    <div class="mt-24 grid gap-12">
+      {% render 'button', label: 'Primary action' %}
+      {% render 'button', label: 'Close', style: 'secondary', attributes: 'data-dialog-close' %}
+    </div>
+  {% endblock %}
+
+  {% block 'dialog', id: 'demo-modal', title: 'Modal', variant: 'modal' %}
+    <p class="type-body">Centred card. Used by the notify modal.</p>
+    <div class="mt-24 grid gap-12">
+      {% render 'button', label: 'Keep browsing', attributes: 'data-dialog-close' %}
+    </div>
+  {% endblock %}
+
+  {% block 'dialog', id: 'demo-fullscreen', title: 'Full screen', variant: 'fullscreen' %}
+    <p class="type-body">Covers the whole screen. Used by the mobile menu.</p>
+    <div class="mt-24 grid gap-12">
+      {% render 'button', label: 'Close', style: 'secondary', attributes: 'data-dialog-close' %}
+    </div>
+  {% endblock %}
+{% endblock %}

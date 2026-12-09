@@ -1,0 +1,47 @@
+/* Base element styles on top of Tailwind's preflight */
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-surface-page);
+    color: var(--color-text-primary);
+    font-family: var(--font-sans);
+    font-size: var(--size-body);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* One visible focus style everywhere: focus-ring token, 2px, offset 3px */
+  :focus-visible {
+    outline: 2px solid var(--color-focus-ring);
+    outline-offset: 3px;
+  }
+
+  a {
+    color: inherit;
+  }
+
+  /* Body scroll lock while a dialog is open (set by the modal-dialog element) */
+  html[data-scroll-lock] {
+    overflow: hidden;
+  }
+  html[data-scroll-lock] body {
+    padding-inline-end: var(--scrollbar-width, 0px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

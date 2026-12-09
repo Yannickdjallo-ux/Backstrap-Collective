@@ -1,0 +1,19 @@
+/*
+ * Tailwind entry point. Compiled to assets/app.css by `npm run build:css` / `npm run dev`.
+ * Never edit assets/app.css by hand.
+ */
+@import "tailwindcss";
+
+/* Where Tailwind looks for class names. Never build class names from variables in Liquid. */
+@source "../../layout/**/*.liquid";
+@source "../../templates/**/*.liquid";
+@source "../../blocks/**/*.liquid";
+@source "../../snippets/**/*.liquid";
+@source "../../sections/**/*.liquid";
+@source "../scripts/**/*.ts";
+
+@import "./tokens.css";
+@import "./fonts.css";
+@import "./base.css";
+@import "./components.css";
+@import "./dialog.css";

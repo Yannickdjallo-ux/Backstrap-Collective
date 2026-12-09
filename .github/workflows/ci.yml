@@ -1,0 +1,31 @@
+name: CI
+on: [push]
+jobs:
+  theme-check:
+    name: Theme Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Theme Check
+        uses: shopify/theme-check-action@v2
+        with:
+          token: ${{ github.token }}
+
+  build:
+    name: Lint, types and build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+      - name: Compiled assets match source
+        run: |
+          if ! git diff --exit-code -- assets/app.css assets/*.js; then
+            echo "::error::assets/ is out of date. Run 'npm run build' and commit the result."
+            exit 1
+          fi

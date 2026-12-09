@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    {% # Social, title, canonical, etc. %}
+    {% render 'meta-tags' %}
+
+    {% # Fonts: preload the two most used weights; the rest load on demand via @font-face in app.css %}
+    {% render 'font-preloads' %}
+
+    {{ 'app.css' | asset_url | stylesheet_tag: preload: true }}
+    <script src="{{ 'theme.js' | asset_url }}" type="module"></script>
+
+    {{ content_for_header }}
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main-content">{{ 'accessibility.skip_to_content' | t }}</a>
+
+    {% block 'container', tag: 'div' %}
+      {% block 'header' -%}{%- endblock %}
+    {% endblock %}
+
+    <main id="main-content" tabindex="-1">
+      {{ content_for_layout }}
+    </main>
+
+    {% block 'container', tag: 'div' %}
+      {% block 'footer' -%}{%- endblock %}
+    {% endblock %}
+  </body>
+</html>
