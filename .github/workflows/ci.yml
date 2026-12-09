@@ -1,18 +1,8 @@
 name: CI
 on: [push]
 jobs:
-  theme-check:
-    name: Theme Check
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Theme Check
-        uses: shopify/theme-check-action@v2
-        with:
-          token: ${{ github.token }}
-
   build:
-    name: Lint, types and build
+    name: Checks and build
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -22,6 +12,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run check
+      - name: Theme Check
+        run: npm run theme-check
       - run: npm run build
       - name: Compiled assets match source
         run: |
